@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrian Gabriel — Sites que funcionam, do jeito que você precisa</title>
+<meta name="description" content="Adrian Gabriel cria sites em HTML sob medida, de R$500 a R$1.000. Rápido, direto ao ponto e sem enrolação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface-2: #1C2330;
+    --border: #2A3140;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --amber: #FFB454;
+    --green: #7EE787;
+    --blue: #79C0FF;
+    --pink: #F97583;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.02em; }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  img,svg{ display:block; max-width:100%; }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- background texture ---------- */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px; max-width:1080px; margin:0 auto;
+  }
+  .logo{ font-family:'Space Grotesk'; font-weight:700; font-size:1.05rem; display:flex; align-items:center; gap:8px; }
+  .logo .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+  .navlinks{ display:flex; gap:28px; font-size:0.9rem; color:var(--muted); }
+  .navlinks a:hover{ color:var(--text); }
+  .navlinks .tag{ color:var(--blue); }
+  @media (max-width:720px){ .navlinks{ display:none; } }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px; border-radius:8px;
+    font-family:'Space Grotesk'; font-weight:600; font-size:0.95rem;
+    border:1px solid transparent; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{ background:var(--amber); color:#1a1200; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,180,84,0.25); }
+  .btn-ghost{ border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--muted); }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:96px 0 80px; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono'; font-size:0.8rem; color:var(--green);
+    background:rgba(126,231,135,0.08); border:1px solid rgba(126,231,135,0.25);
+    padding:6px 12px; border-radius:999px; margin-bottom:20px;
+  }
+
+  .hero h1{ font-size:clamp(2.2rem, 5vw, 3.4rem); line-height:1.08; margin-bottom:20px; }
+  .hero h1 .hl{ color:var(--amber); }
+  .hero p.lead{ color:var(--muted); font-size:1.1rem; max-width:520px; margin-bottom:32px; }
+  .hero .ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* editor mockup */
+  .editor{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .editor-top{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    background:var(--surface-2); border-bottom:1px solid var(--border);
+  }
+  .editor-top .dot{ width:10px; height:10px; border-radius:50%; }
+  .editor-top .r{ background:#FF5F56; } .editor-top .y{ background:#FFBD2E; } .editor-top .g{ background:#27C93F; }
+  .editor-top .fname{ margin-left:10px; font-family:'IBM Plex Mono'; font-size:0.78rem; color:var(--muted); }
+  .editor-body{ padding:22px 20px; font-family:'IBM Plex Mono'; font-size:0.86rem; min-height:230px; }
+  .editor-body .ln{ display:flex; gap:14px; margin-bottom:6px; }
+  .editor-body .num{ color:#4A5568; user-select:none; width:14px; text-align:right; }
+  .tag{ color:var(--blue); } .attr{ color:var(--amber); } .str{ color:var(--green); } .txt{ color:var(--text); } .cm{ color:var(--muted); }
+  .caret{ display:inline-block; width:7px; height:1.1em; background:var(--amber); vertical-align:middle; animation:blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  @media (prefers-reduced-motion:reduce){ .caret{ animation:none; } }
+
+  .render-preview{
+    margin-top:14px; padding:16px; border-top:1px dashed var(--border);
+    font-family:'Space Grotesk'; 
+  }
+  .render-preview .name{ font-size:1.3rem; font-weight:700; }
+  .render-preview .role{ color:var(--muted); font-size:0.85rem; }
+
+  /* ---------- section shell ---------- */
+  section{ padding:88px 0; border-top:1px solid var(--border); }
+  .section-head{ margin-bottom:44px; }
+  .section-tag{
+    font-family:'IBM Plex Mono'; font-size:0.85rem; color:var(--blue); margin-bottom:10px;
+  }
+  .section-tag .close{ color:var(--muted); }
+  .section-head h2{ font-size:clamp(1.6rem,3.4vw,2.3rem); }
+  .section-head p{ color:var(--muted); max-width:560px; margin-top:12px; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* ---------- benefits ---------- */
+  .benefits{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  @media (max-width:720px){ .benefits{ grid-template-columns:1fr; } }
+  .benefit{ background:var(--surface); padding:28px; }
+  .benefit .tagname{ font-family:'IBM Plex Mono'; font-size:0.8rem; color:var(--green); margin-bottom:12px; display:block; }
+  .benefit h3{ font-size:1.08rem; margin-bottom:8px; }
+  .benefit p{ color:var(--muted); font-size:0.94rem; }
+
+  /* ---------- pricing ---------- */
+  .price-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:780px){ .price-grid{ grid-template-columns:1fr; } }
+  .price-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:32px;
+    position:relative;
+  }
+  .price-card.featured{ border-color:var(--amber); }
+  .price-card .badge{
+    position:absolute; top:-12px; right:24px; background:var(--amber); color:#1a1200;
+    font-family:'Space Grotesk'; font-weight:600; font-size:0.75rem; padding:4px 12px; border-radius:999px;
+  }
+  .price-card .tagname{ font-family:'IBM Plex Mono'; font-size:0.8rem; color:var(--blue); }
+  .price-card .value{ font-family:'Space Grotesk'; font-size:2.4rem; font-weight:700; margin:10px 0 4px; }
+  .price-card .value span{ font-size:1rem; color:var(--muted); font-weight:500; }
+  .price-card ul{ list-style:none; margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+  .price-card li{ color:var(--muted); font-size:0.92rem; display:flex; gap:10px; }
+  .price-card li::before{ content:'✓'; color:var(--green); font-weight:700; }
+
+  .price-note{
+    margin-top:24px; padding:16px 18px; background:rgba(121,192,255,0.06); border:1px solid rgba(121,192,255,0.2);
+    border-radius:10px; color:var(--muted); font-size:0.9rem;
+  }
+
+  /* ---------- styles/showcase ---------- */
+  .styles-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media (max-width:900px){ .styles-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .styles-grid{ grid-template-columns:1fr; } }
+  .style-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .style-card:hover{ border-color:var(--muted); transform:translateY(-4px); }
+  .style-card .swatch{ height:70px; border-radius:8px; margin-bottom:14px; }
+  .style-card h3{ font-size:0.98rem; margin-bottom:6px; }
+  .style-card p{ color:var(--muted); font-size:0.85rem; }
+
+  /* ---------- process ---------- */
+  .process{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media (max-width:900px){ .process{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .process{ grid-template-columns:1fr; } }
+  .step{ position:relative; padding-top:8px; }
+  .step .num{ font-family:'IBM Plex Mono'; color:var(--muted); font-size:0.8rem; }
+  .step h3{ font-size:1.02rem; margin:8px 0; }
+  .step p{ color:var(--muted); font-size:0.88rem; }
+  .step-line{ position:absolute; top:6px; left:34px; right:-20px; height:1px; background:var(--border); }
+  @media (max-width:900px){ .step-line{ display:none; } }
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    background:linear-gradient(180deg, var(--surface), var(--surface-2));
+    border:1px solid var(--border); border-radius:16px; padding:52px 40px; text-align:center;
+  }
+  .contact-box h2{ font-size:clamp(1.6rem,3.6vw,2.3rem); margin-bottom:14px; }
+  .contact-box p{ color:var(--muted); max-width:480px; margin:0 auto 30px; }
+  .contact-ctas{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .contact-meta{ margin-top:28px; color:var(--muted); font-size:0.85rem; font-family:'IBM Plex Mono'; }
+
+  footer{ padding:32px 0; border-top:1px solid var(--border); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:0.85rem; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>adrian.dev</div>
+    <div class="navlinks">
+      <a href="#porque"><span class="tag mono">01</span> Por que eu</a>
+      <a href="#precos"><span class="tag mono">02</span> Preços</a>
+      <a href="#estilos"><span class="tag mono">03</span> Estilos</a>
+      <a href="#processo"><span class="tag mono">04</span> Como funciona</a>
+    </div>
+    <a href="#contato" class="btn btn-primary">Pedir orçamento</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">● disponível para novos projetos</div>
+        <h1>Seu site, escrito<br>em <span class="hl">HTML</span> puro,<br>do jeito certo.</h1>
+        <p class="lead">Eu sou o Adrian Gabriel. Construo sites do zero, sem templates genéricos e sem mensalidade escondida — só um site rápido, seu, pronto pra publicar.</p>
+        <div class="ctas">
+          <a href="#contato" class="btn btn-primary">Quero meu site</a>
+          <a href="#precos" class="btn btn-ghost">Ver preços</a>
+        </div>
+      </div>
+
+      <div class="editor">
+        <div class="editor-top">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="fname">index.html</span>
+        </div>
+        <div class="editor-body">
+          <div class="ln"><span class="num">1</span><span><span class="tag">&lt;header&gt;</span></span></div>
+          <div class="ln"><span class="num">2</span><span>&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="txt">Adrian Gabriel</span><span class="tag">&lt;/h1&gt;</span></span></div>
+          <div class="ln"><span class="num">3</span><span>&nbsp;&nbsp;<span class="tag">&lt;p&nbsp;<span class="attr">class</span>=<span class="str">"cargo"</span>&gt;</span></span></div>
+          <div class="ln"><span class="num">4</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="txt">Desenvolvedor de sites</span><span class="caret"></span></span></div>
+          <div class="ln"><span class="num">5</span><span>&nbsp;&nbsp;<span class="tag">&lt;/p&gt;</span></span></div>
+          <div class="ln"><span class="num">6</span><span><span class="tag">&lt;/header&gt;</span></span></div>
+          <div class="ln"><span class="num">7</span><span><span class="cm">&lt;!-- de R$500 a R$1.000 --&gt;</span></span></div>
+
+          <div class="render-preview">
+            <div class="name">Adrian Gabriel</div>
+            <div class="role">Desenvolvedor de sites</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE COMPRAR -->
+  <section id="porque">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">&lt;porque-comprar-comigo<span class="close">&gt;</span></div>
+        <h2>Motivos reais pra fechar comigo</h2>
+        <p>Nada de promessa vazia. Isso é o que você realmente ganha contratando um site comigo.</p>
+      </div>
+
+      <div class="benefits reveal">
+        <div class="benefit">
+          <span class="tagname">&lt;codigo-limpo&gt;</span>
+          <h3>Código escrito à mão, sem inchaço</h3>
+          <p>Sem builders pesados nem plugins desnecessários. HTML, CSS e JS enxutos — seu site carrega rápido em qualquer celular.</p>
+        </div>
+        <div class="benefit">
+          <span class="tagname">&lt;preco-justo&gt;</span>
+          <h3>Preço que cabe no bolso</h3>
+          <p>Entre R$500 e R$1.000, taxa de manutenção mensal. Você paga 200 apenas. (caso queira manuntenção)</p>
+        </div>
+        <div class="benefit">
+          <span class="tagname">&lt;feito-sob-medida&gt;</span>
+          <h3>Feito pra você, não um modelo pronto</h3>
+          <p>Cada seção é pensada pro seu negócio ou perfil — nada de tema genérico com sua logo colada em cima.</p>
+        </div>
+        <div class="benefit">
+          <span class="tagname">&lt;entrega-rapida&gt;</span>
+          <h3>Prazo curto e combinado antes</h3>
+          <p>Você sabe exatamente quando recebe o site, com prazo alinhado desde a primeira conversa.</p>
+        </div>
+        <div class="benefit">
+          <span class="tagname">&lt;suporte-direto&gt;</span>
+          <h3>Fala direto comigo, sem central de atendimento</h3>
+          <p>Dúvida ou ajuste depois da entrega? Você me chama direto, sem robô nem fila de espera.</p>
+        </div>
+        <div class="benefit">
+          <span class="tagname">&lt;site-seu-de-verdade&gt;</span>
+          <h3>Você fica com os arquivos</h3>
+          <p>O código é entregue pra você. Quer hospedar onde quiser ou levar pra outro desenvolvedor no futuro? Pode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREÇOS -->
+  <section id="precos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">&lt;precos<span class="close">&gt;</span></div>
+        <h2>Investimento: de R$500 a R$1.000</h2>
+        <p>O valor final depende do tamanho e da complexidade do site. Aqui vai uma ideia de onde cada projeto costuma cair.</p>
+      </div>
+
+      <div class="price-grid reveal">
+        <div class="price-card">
+          <span class="tagname">&lt;site-simples&gt;</span>
+          <div class="value">R$500 <span>~ R$700</span></div>
+          <ul>
+            <li>Site de uma página (landing page)</li>
+            <li>Ideal pra portfólio, currículo ou apresentação pessoal</li>
+            <li>Layout responsivo (funciona bem no celular)</li>
+            <li>Formulário ou botão de contato</li>
+            <li>Prazo médio: 3 a 5 dias</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <span class="badge">mais pedido</span>
+          <span class="tagname">&lt;site-completo&gt;</span>
+          <div class="value">R$700 <span>~ R$1.000</span></div>
+          <ul>
+            <li>Várias páginas (início, sobre, serviços, contato...)</li>
+            <li>Ideal pra pequenos negócios e profissionais liberais</li>
+            <li>Seções personalizadas pro seu ramo</li>
+            <li>Otimização básica pra aparecer no Google</li>
+            <li>Prazo médio: 6 a 10 dias</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="price-note reveal">
+        O valor exato é combinado na conversa inicial, sem surpresa depois. Domínio e hospedagem não estão incluídos no preço do site — eu te oriento sobre as opções mais baratas na hora de publicar.
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTILOS -->
+  <section id="estilos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">&lt;estilos-que-eu-crio<span class="close">&gt;</span></div>
+        <h2>O tipo de site que eu construo</h2>
+        <p>Alguns formatos que já domino de ponta a ponta. Se o seu projeto for diferente disso, também dá pra conversar.</p>
+      </div>
+
+      <div class="styles-grid reveal">
+        <div class="style-card">
+          <div class="swatch" style="background:linear-gradient(135deg,#79C0FF,#1C2330);"></div>
+          <h3>Portfólio pessoal</h3>
+          <p>Pra mostrar seu trabalho, seus projetos e como te encontrar.</p>
+        </div>
+        <div class="style-card">
+          <div class="swatch" style="background:linear-gradient(135deg,#7EE787,#1C2330);"></div>
+          <h3>Landing page</h3>
+          <p>Uma página direta ao ponto, feita pra converter visita em contato.</p>
+        </div>
+        <div class="style-card">
+          <div class="swatch" style="background:linear-gradient(135deg,#FFB454,#1C2330);"></div>
+          <h3>Cardápio digital</h3>
+          <p>Pra restaurantes e delivery mostrarem o menu com preço e fotos.</p>
+        </div>
+        <div class="style-card">
+          <div class="swatch" style="background:linear-gradient(135deg,#F97583,#1C2330);"></div>
+          <h3>Site institucional</h3>
+          <p>Pra pequenos negócios apresentarem serviços, equipe e contato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="processo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">&lt;como-funciona<span class="close">&gt;</span></div>
+        <h2>Do primeiro contato ao site no ar</h2>
+      </div>
+
+      <div class="process reveal">
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="num mono">01</div>
+          <h3>Conversa inicial</h3>
+          <p>Você me conta o que precisa, eu te passo o valor certo e o prazo.</p>
+        </div>
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="num mono">02</div>
+          <h3>Rascunho do layout</h3>
+          <p>Monto uma prévia das seções e cores pra você aprovar antes de codar tudo.</p>
+        </div>
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="num mono">03</div>
+          <h3>Desenvolvimento</h3>
+          <p>Escrevo o HTML, CSS e o que for necessário, com ajustes durante o caminho.</p>
+        </div>
+        <div class="step">
+          <div class="num mono">04</div>
+          <h3>Entrega</h3>
+          <p>Você recebe os arquivos prontos e a orientação de como publicar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div class="section-tag" style="justify-content:center; display:flex;">&lt;contato<span class="close">&gt;</span></div>
+        <h2>Bora tirar seu site do papel?</h2>
+        <p>Me chama e conta rapidinho o que você precisa — em poucos minutos eu já te dou uma ideia de preço e prazo.</p>
+        <div class="contact-ctas">
+          <a href="https://wa.me/+5579981192227" class="btn btn-primary">Chamar no WhatsApp</a>
+          <a href="mailto:adriangabrieldejesus335@gmail.com" class="btn btn-ghost">Enviar e-mail</a>
+        </div>
+        <div class="contact-meta">adriangabriel335@email.com · @adriangabrieldejesus335</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Adrian Gabriel — sites em HTML, feitos sob medida.</div>
+    <div class="mono">&lt;/portfolio&gt;</div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
